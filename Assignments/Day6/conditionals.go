@@ -9,6 +9,17 @@ func main() {
 	// - Handle both uppercase and lowercase letters
 	// - Use multiple values in cases (a, e, i, o, u, A, E, I, O, U)
 	// - For non-alphabetic characters → "Not a letter"
+		input:='A'
+		if(input>='a' && input<='z') || (input>='A' && input<='Z'){
+			switch input {
+			case 'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U':
+				fmt.Println("Vowel")
+			default:
+				fmt.Println("Consonant")
+			}
+		} else {
+			fmt.Println("Not a letter")
+		}
 
 	fmt.Println("Q2. BMI Categorization")
 	// Calculate BMI (Body Mass Index) using formula: BMI = weight(kg) / (height(m))²
@@ -18,6 +29,19 @@ func main() {
 	// - 25 ≤ BMI < 30 → "Overweight"
 	// - BMI ≥ 30 → "Obese"
 	// Print the BMI value and category.
+	weight:=70.0
+	height:=1.92
+	BMI:=weight/(height*height)
+	switch{
+	case BMI<18.5:
+		fmt.Println("Underweight")
+	case BMI>=18.5 && BMI<25:
+		fmt.Println("Normal")
+	case BMI>=25 && BMI<30:
+		fmt.Println("Overweight")
+	case BMI>=30:
+		fmt.Println("Obese")
+	}
 
 	fmt.Println("Q3. Ticket Price Calculator")
 	// Calculate ticket price based on:
@@ -31,6 +55,21 @@ func main() {
 	// - Seniors: 30% discount
 	// - Students (adult age): 20% discount (only on weekdays)
 	// - Weekend: +$2 extra
+	age:=30
+	dayType:="weekday"
+	isStudent:=true
+	price:=10.0
+	if age<12{
+		price=price*0.5
+	} else if age>=65{
+		price=price*0.7
+	} else if age>=12 && age<65 && isStudent && dayType=="weekday"{
+		price=price*0.8
+	}
+	if dayType=="weekend"{
+		price=price+2
+	}
+	fmt.Println("Ticket price: ", price)
 
 	fmt.Println("Q4. Roman Numeral to Integer")
 
@@ -46,6 +85,7 @@ func main() {
 	// - IX → 9
 	// - X → 10
 	// For invalid input → "Invalid Roman numeral"
+	
 
 	fmt.Println("Q5. Banking Transaction System")
 	// Simulate banking operations:

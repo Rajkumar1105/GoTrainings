@@ -62,7 +62,7 @@ Components:
 Parameter Shortcut:
 -------------------
 If multiple consecutive parameters share the same type, you can write:
-  func add(x, y int) int       // instead of (x int, y int)
+func add(x, y int) int       // instead of (x int, y int)
 
 Return Statement:
 -----------------

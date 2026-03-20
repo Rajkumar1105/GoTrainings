@@ -232,7 +232,7 @@ func getUserName() string {
 func getUserNamePtr() *string {
 	// This forces heap allocation!
 	name := "John Doe"
-	return &name // 🚨 Don't do this unless you need to
+	return &name //  Don't do this unless you need to
 }
 
 // Pattern 3: Reusing to avoid allocations

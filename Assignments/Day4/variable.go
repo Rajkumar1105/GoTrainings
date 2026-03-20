@@ -1,5 +1,11 @@
 package main
 
+import (
+	"fmt"
+	"math"
+	"unsafe"
+)
+
 func main() {
 
 	/*
@@ -45,4 +51,128 @@ func main() {
 
 
 	*/
+	var (
+		a int8   = 127
+		b int16  = 32767
+		c int32  = 2147483647
+		d int64  = 9223372036854775807
+		e uint8  = 255
+		f uint16 = 65535
+		g uint32 = 4294967295
+		h uint64 = 18446744073709551615
+	)
+	fmt.Println("signed intgegers : ", a, b, c, d)
+	fmt.Println("Unsigned Integeres : ", e, f, g, h)
+
+	var i uint8 = 255
+	fmt.Println("before overflowing", i)
+	// i = 256
+	// fmt.Println("After Overflowing",i)
+
+	f32 := float32(1.0 / 3.0)
+	f64 := float64(1.0 / 3.0)
+
+	fmt.Printf("float32: %.10f\n", f32)
+	fmt.Printf("float64: %.10f\n", f64)
+
+	var tr bool = true
+	var fl bool = false
+	fmt.Println(tr, fl)
+
+	const str string = "CEO"
+
+	fmt.Println("int8:", unsafe.Sizeof(a))
+	fmt.Println("int16:", unsafe.Sizeof(b))
+	fmt.Println("int32:", unsafe.Sizeof(c))
+	fmt.Println("int64:", unsafe.Sizeof(d))
+	fmt.Println("uint8:", unsafe.Sizeof(e))
+	fmt.Println("float32:", unsafe.Sizeof(f32))
+	fmt.Println("float64:", unsafe.Sizeof(f64))
+	fmt.Println("bool:", unsafe.Sizeof(tr))
+	fmt.Println("string:", unsafe.Sizeof(str))
+
+	x := 10
+	{
+		x := 20
+		fmt.Println("inside block : ", x)
+	}
+	fmt.Println("outside block : ", x)
+
+	val, _ := twoReturns()
+	fmt.Println("Used value:", val)
+
+	for i := 0; i < 3; i++ {
+		x := i * 2
+		fmt.Println("Inside loop x:", x)
+	}
+
+	var s1 []int
+	for i := 0; i < 10; i++ {
+		s1 = append(s1, i)
+	}
+
+	s2 := make([]int, 0, 10)
+	for i := 0; i < 10; i++ {
+		s2 = append(s2, i)
+	}
+
+	var (
+		a1 int
+		b1 float64
+		c1 string
+		d1 bool
+		e1 *int
+		f1 []int
+		g1 map[string]int
+	)
+
+	fmt.Println("Zero values:", a1, b1, c1, d1, e1, f1, g1)
+
+	var m, n, o int = 1, 2, 3
+	m, n, o = 4, 5, 6
+	fmt.Println(m, n, o)
+
+	p, q := 10, 20
+	p, q = q, p
+	fmt.Println("Swapped:", p, q)
+
+	p, z := 50, 60
+	fmt.Println(p, z)
+
+	max32 := math.MaxInt32
+	min32 := math.MinInt32
+	maxU32 := math.MaxUint32
+
+	fmt.Println(max32, min32, maxU32)
+
+	fmt.Println("pointer nil:", e1 == nil)
+	fmt.Println("slice nil:", f1 == nil)
+	fmt.Println("map nil:", g1 == nil)
+
+}
+
+var (
+	pkgInt    int
+	pkgFloat  float64 = 3.14
+	pkgString string
+	pkgBool   bool
+)
+
+func returnValue() int {
+	x := 10
+	return x
+}
+
+func returnPointer() *int {
+	x := 20
+	return &x
+}
+
+func largeArray() {
+	var arr [1_000_000]int
+	_ = arr
+}
+
+func twoReturns() (int, int) {
+	return 10, 20
 }

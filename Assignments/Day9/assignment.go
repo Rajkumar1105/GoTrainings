@@ -1,5 +1,5 @@
 package main
-
+import "fmt"
 ///////////////////////////////////////////////////////////////
 // GO ASSIGNMENT – BASIC LEVEL
 // Topics Covered:
@@ -21,52 +21,52 @@ package main
 // 1. (MCQ)
 // What does the return type of a function indicate?
 // a) The name of the function
-// b) The type of value the function returns
+// b) The type of value the function returns YRS
 // c) The number of parameters
 // d) The memory location of the function
 
 // 2. (True/False)
-// A function in Go can return more than one value.
+// A function in Go can return more than one value.	Yes
 
 // 3. (MCQ)
 // Which keyword is used to return a value from a function?
 // a) break
-// b) return
+// b) return <---
 // c) func
 // d) yield
 
 // 4. (True/False)
-// A recursive function must have a base case.
+// A recursive function must have a base case. Y
 
 // 5. (MCQ)
 // What is a variadic function?
 // a) A function with no parameters
 // b) A function that returns multiple values
-// c) A function that takes a variable number of arguments
+// c) A function that takes a variable number of arguments <----
 // d) A function that calls itself
 
 // 6. (True/False)
-// Variadic parameters are treated as slices inside the function.
+// Variadic parameters are treated as slices inside the function. Y
 
 // 7. (MCQ)
 // What is an anonymous function?
-// a) A function without a name
+// a) A function without a name  <----
 // b) A function inside a package only
 // c) A function that returns nothing
 // d) A recursive function
 
 // 8. (True/False)
-// Functions in Go can be assigned to variables.
+// Functions in Go can be assigned to variables. T
 
 // 9. (MCQ)
 // Which of the following is a correct function type?
-// a) func(int) int
+// a) func(int) int <-----
 // b) function(int) int
 // c) fn(int) int
 // d) int func(int)
 
 // 10. (True/False)
-// Only one return statement executes during a single function call.
+// Only one return statement executes during a single function call.F
 
 ///////////////////////////////////////////////////////////////
 // SECTION B – CODING (Basic Level)
@@ -78,7 +78,7 @@ package main
 // and returns their sum.
 // /////////////////////////////////////////////////////////////
 func add(a int, b int) int {
-	return 0
+	return a+b
 }
 
 // /////////////////////////////////////////////////////////////
@@ -88,7 +88,11 @@ func add(a int, b int) int {
 // otherwise false.
 // /////////////////////////////////////////////////////////////
 func isEven(n int) bool {
-	return false
+	if n%2==0{
+		return true
+	}else{
+		return false
+	}
 }
 
 // /////////////////////////////////////////////////////////////
@@ -98,6 +102,11 @@ func isEven(n int) bool {
 // Stop when n becomes 0.
 // /////////////////////////////////////////////////////////////
 func countdown(n int) {
+	if n==0{
+		return
+	}
+	fmt.Println(n)
+	countdown(n-1)
 }
 
 // /////////////////////////////////////////////////////////////
@@ -107,7 +116,11 @@ func countdown(n int) {
 // (Assume n >= 0)
 // /////////////////////////////////////////////////////////////
 func factorial(n int) int {
-	return 0
+	if n==0{
+		return 1
+	}
+	fmt.Println(n)
+	return n*factorial(n-1)
 }
 
 // /////////////////////////////////////////////////////////////
@@ -116,7 +129,11 @@ func factorial(n int) int {
 // multiple integers and returns their total.
 // /////////////////////////////////////////////////////////////
 func sum(nums ...int) int {
-	return 0
+	total:=0
+	for _,num:=range nums{
+		total=total+num
+	}
+	return total
 }
 
 // /////////////////////////////////////////////////////////////
@@ -143,8 +160,8 @@ func apply(f func(int) int, x int) int {
 // Write a function divide that takes two integers
 // and returns quotient and remainder.
 // /////////////////////////////////////////////////////////////
-func divide(a int, b int) (int, int) {
-	return 0, 0
+func divide(a , b int) (int, int) {
+	return a/b,a%b
 }
 
 // /////////////////////////////////////////////////////////////
@@ -172,5 +189,15 @@ func doubleSlice(slice []int) []int {
 // Add test cases here to check your functions.
 // /////////////////////////////////////////////////////////////
 func main() {
+	fmt.Println(add(3, 5))
+	fmt.Println(isEven(4))
+	countdown(5)
+	fmt.Println(factorial(5))
+	quo,rem:=divide(10,2)
+	fmt.Println(quo,rem)
+	mul:=func(a,b int)int{
+		return a*b
+	}(2,3)
+	fmt.Println(mul)
 
 }

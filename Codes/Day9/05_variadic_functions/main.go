@@ -17,6 +17,7 @@ func NumberSum(nums ...int) int {
 	for _, n := range nums {
 		total += n
 	}
+	fmt.Println(len(nums))
 	return total
 }
 

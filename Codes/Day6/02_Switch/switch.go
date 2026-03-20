@@ -81,7 +81,7 @@ func main() {
 	// Can be placed anywhere but conventionally goes at the end
 	// ===================================================================
 
-	day = 10
+	day = 3
 	switch day {
 	case 1:
 		fmt.Println("Monday")
@@ -109,7 +109,7 @@ func main() {
 	// Use 'fallthrough' keyword if you want to execute next case
 	// Warning: fallthrough can make code confusing, use sparingly
 	// ===================================================================
-
+fmt.Println("--------------------------------------")
 	// Example 4: Automatic break demonstration
 	switch day {
 	case 1:
@@ -119,7 +119,7 @@ func main() {
 		fmt.Println("Teusday")
 	case 3:
 		fmt.Println("Wednesday")
-		// fallthrough // Uncomment to see fallthrough behavior
+		fallthrough // Uncomment to see fallthrough behavior
 	case 4:
 		fmt.Println("Thursday")
 	case 5:

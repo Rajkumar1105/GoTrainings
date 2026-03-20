@@ -2,10 +2,6 @@ package main
 
 import "fmt"
 
-// ============================================================
-// ANONYMOUS FUNCTIONS (FUNCTIONS WITHOUT A NAME)
-// ============================================================
-
 func main() {
 	fmt.Println("=== Anonymous Functions ===")
 
